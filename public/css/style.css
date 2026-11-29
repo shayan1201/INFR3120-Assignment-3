@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #212529;
+}
+
+.navbar {
+    background-color: #172554;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 110px 20px;
+}
+
+.hero-section .badge {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 10px 18px;
+}
+
+.feature-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.site-footer {
+    background-color: #172554;
+    color: white;
+}
