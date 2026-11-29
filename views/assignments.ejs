@@ -41,9 +41,8 @@
 
     <% } else { %>
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-
+       <div class="table-container table-responsive">
+    <table class="table table-hover align-middle">
                 <thead class="table-dark">
                     <tr>
                         <th>Assignment</th>
@@ -81,14 +80,23 @@
                                 <%= new Date(assignment.dueDate).toLocaleDateString() %>
                             </td>
 
-                            <td>
-                                <%= assignment.priority %>
-                            </td>
+                         <td>
+    <span class="badge
+        <%= assignment.priority === 'High' ? 'text-bg-danger' :
+            assignment.priority === 'Medium' ? 'text-bg-warning' :
+            'text-bg-success' %>">
+        <%= assignment.priority %>
+    </span>
+</td>
 
-                            <td>
-                                <%= assignment.status %>
-                            </td>
-
+                           <td>
+    <span class="badge
+        <%= assignment.status === 'Completed' ? 'text-bg-success' :
+            assignment.status === 'In Progress' ? 'text-bg-primary' :
+            'text-bg-secondary' %>">
+        <%= assignment.status %>
+    </span>
+</td>
                             <td>
                                 <a
                                     href="/assignments/edit/<%= assignment._id %>"

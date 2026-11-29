@@ -5,6 +5,7 @@ body {
     color: #212529;
 }
 
+/* Shared navigation */
 .navbar {
     background-color: #172554;
 }
@@ -13,6 +14,7 @@ body {
     font-size: 1.3rem;
 }
 
+/* Homepage hero */
 .hero-section {
     background: linear-gradient(135deg, #172554, #2563eb);
     color: white;
@@ -24,16 +26,30 @@ body {
     padding: 10px 18px;
 }
 
+.hero-section h1 {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-section p {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Homepage feature cards */
 .feature-card {
     background-color: white;
     border-radius: 12px;
     padding: 30px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .feature-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .feature-card h3 {
@@ -41,7 +57,69 @@ body {
     margin-bottom: 15px;
 }
 
+/* Assignment table */
+.table-container {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+}
+
+/* Footer */
 .site-footer {
     background-color: #172554;
     color: white;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 75px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-section .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 12px;
+    }
+
+    .navbar-brand {
+        margin-top: 8px;
+    }
 }
