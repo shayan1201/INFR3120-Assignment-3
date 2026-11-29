@@ -1,2 +1,4 @@
 node_modules/
 .env
+
+MONGODB_URL=mongodb+srv://shayanhussain_db_user:bC7uqC9msmuvtQ2Y@assignment3.bcj7vww.mongodb.net/assignment3
