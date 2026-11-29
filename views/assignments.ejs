@@ -1,0 +1,121 @@
+<%- include('partials/header') %>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            Assignment Tracker
+        </a>
+
+        <div>
+            <a href="/" class="nav-link d-inline-block text-white me-3">
+                Home
+            </a>
+
+            <a href="/assignments" class="nav-link d-inline-block text-white">
+                Assignments
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>My Assignments</h1>
+            <p class="text-muted mb-0">
+                View and manage your assignments.
+            </p>
+        </div>
+
+        <a href="/assignments/add" class="btn btn-primary">
+            + Add Assignment
+        </a>
+    </div>
+
+    <% if (assignments.length === 0) { %>
+
+        <div class="alert alert-info">
+            No assignments have been added yet.
+        </div>
+
+    <% } else { %>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Assignment</th>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% assignments.forEach(assignment => { %>
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    <%= assignment.name %>
+                                </strong>
+
+                                <br>
+
+                                <small class="text-muted">
+                                    <%= assignment.description %>
+                                </small>
+                            </td>
+
+                            <td>
+                                <%= assignment.course %>
+                            </td>
+
+                            <td>
+                                <%= new Date(assignment.dueDate).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+                                <%= assignment.priority %>
+                            </td>
+
+                            <td>
+                                <%= assignment.status %>
+                            </td>
+
+                            <td>
+                                <a
+                                    href="/assignments/edit/<%= assignment._id %>"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    Edit
+                                </a>
+
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    disabled
+                                >
+                                    Delete
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    <% } %>
+
+</main>
+
+<%- include('partials/footer') %>
