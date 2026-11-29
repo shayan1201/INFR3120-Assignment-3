@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Define the fields and validation rules for each assignment
 const assignmentSchema = new mongoose.Schema({
     name: {
         type: String,
