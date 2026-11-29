@@ -18,7 +18,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-// Display the add assignment form
+// Displaying the add assignment form
 router.get('/add', (req, res) => {
     res.render('add-assignment', {
         title: 'Add Assignment'
