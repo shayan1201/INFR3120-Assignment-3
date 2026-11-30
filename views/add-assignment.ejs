@@ -1,39 +1,30 @@
 <%- include('partials/header') %>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">
-            Assignment Tracker
-        </a>
-
-        <div>
-            <a href="/" class="nav-link d-inline-block text-white me-3">
-                Home
-            </a>
-
-            <a href="/assignments" class="nav-link d-inline-block text-white">
-                Assignments
-            </a>
-        </div>
-    </div>
-</nav>
-
 <main class="container py-5">
 
     <div class="row justify-content-center">
 
         <div class="col-lg-8">
 
-            <h1 class="mb-2">Add Assignment</h1>
+            <h1 class="mb-2">
+                Add Assignment
+            </h1>
 
             <p class="text-muted mb-4">
                 Add a new assignment to your tracker.
             </p>
 
-            <form action="/assignments/add" method="POST">
+            <form
+                action="/assignments/add"
+                method="POST"
+            >
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">
+
+                    <label
+                        for="name"
+                        class="form-label"
+                    >
                         Assignment Name
                     </label>
 
@@ -44,10 +35,15 @@
                         name="name"
                         required
                     >
+
                 </div>
 
                 <div class="mb-3">
-                    <label for="course" class="form-label">
+
+                    <label
+                        for="course"
+                        class="form-label"
+                    >
                         Course
                     </label>
 
@@ -59,10 +55,15 @@
                         placeholder="e.g. INFR3120"
                         required
                     >
+
                 </div>
 
                 <div class="mb-3">
-                    <label for="dueDate" class="form-label">
+
+                    <label
+                        for="dueDate"
+                        class="form-label"
+                    >
                         Due Date
                     </label>
 
@@ -73,36 +74,87 @@
                         name="dueDate"
                         required
                     >
+
                 </div>
 
                 <div class="mb-3">
-                    <label for="priority" class="form-label">
+
+                    <label
+                        for="priority"
+                        class="form-label"
+                    >
                         Priority
                     </label>
 
-                    <select class="form-select" id="priority" name="priority" required>
-                        <option value="">Select priority</option>
-                        <option value="Low">Low</option>
-                        <option value="Medium">Medium</option>
-                        <option value="High">High</option>
+                    <select
+                        class="form-select"
+                        id="priority"
+                        name="priority"
+                        required
+                    >
+
+                        <option value="">
+                            Select priority
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
                     </select>
+
                 </div>
 
                 <div class="mb-3">
-                    <label for="status" class="form-label">
+
+                    <label
+                        for="status"
+                        class="form-label"
+                    >
                         Status
                     </label>
 
-                    <select class="form-select" id="status" name="status" required>
-                        <option value="">Select status</option>
-                        <option value="Not Started">Not Started</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
+                    <select
+                        class="form-select"
+                        id="status"
+                        name="status"
+                        required
+                    >
+
+                        <option value="">
+                            Select status
+                        </option>
+
+                        <option value="Not Started">
+                            Not Started
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
                     </select>
+
                 </div>
 
                 <div class="mb-4">
-                    <label for="description" class="form-label">
+
+                    <label
+                        for="description"
+                        class="form-label"
+                    >
                         Description
                     </label>
 
@@ -113,13 +165,20 @@
                         rows="4"
                         required
                     ></textarea>
+
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
                     Add Assignment
                 </button>
 
-                <a href="/assignments" class="btn btn-secondary">
+                <a
+                    href="/assignments"
+                    class="btn btn-secondary"
+                >
                     Cancel
                 </a>
 

@@ -1,32 +1,54 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const session = require('express-session');
 
+// Load environment variables BEFORE loading Passport
 dotenv.config();
+
+const passport = require('./config/passport');
 
 const app = express();
 
-// Set EJS as the template engine for the application
+// Set EJS as the template engine
 app.set('view engine', 'ejs');
 
-// Middleware for processing form data, JSON, and public files
+// Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('public'));
 
-// Load the application's route files
+// Session configuration
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make logged-in user available to every EJS page
+app.use((req, res, next) => {
+    res.locals.user = req.user;
+    next();
+});
+
+// Routes
 const indexRouter = require('./routes/index');
 const assignmentRouter = require('./routes/assignments');
+const authRouter = require('./routes/auth');
 
 app.use('/', indexRouter);
 app.use('/assignments', assignmentRouter);
+app.use('/auth', authRouter);
 
-// Connect to MongoDB Atlas using the protected environment variable
+// Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URL)
     .then(() => {
         console.log('Connected to MongoDB');
 
-        // Use the cloud-provided PORT or 3000 when running locally
         const PORT = process.env.PORT || 3000;
 
         app.listen(PORT, () => {

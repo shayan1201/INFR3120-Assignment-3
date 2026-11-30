@@ -1,26 +1,9 @@
 <%- include('partials/header') %>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">
-            Assignment Tracker
-        </a>
-
-        <div>
-            <a href="/" class="nav-link d-inline-block text-white me-3">
-                Home
-            </a>
-
-            <a href="/assignments" class="nav-link d-inline-block text-white">
-                Assignments
-            </a>
-        </div>
-    </div>
-</nav>
-
 <main>
 
     <section class="hero-section">
+
         <div class="container text-center">
 
             <span class="badge rounded-pill mb-3">
@@ -37,16 +20,29 @@
             </p>
 
             <div class="mt-4">
-                <a href="/assignments" class="btn btn-primary btn-lg me-2">
+
+                <a
+                    href="/assignments"
+                    class="btn btn-primary btn-lg me-2"
+                >
                     View Assignments
                 </a>
 
-                <a href="/assignments/add" class="btn btn-outline-light btn-lg">
-                    Add Assignment
-                </a>
+                <% if (user) { %>
+
+                    <a
+                        href="/assignments/add"
+                        class="btn btn-outline-light btn-lg"
+                    >
+                        Add Assignment
+                    </a>
+
+                <% } %>
+
             </div>
 
         </div>
+
     </section>
 
     <section class="container py-5">
@@ -54,33 +50,48 @@
         <div class="row g-4">
 
             <div class="col-md-4">
+
                 <div class="feature-card h-100">
+
                     <h3>Organize</h3>
+
                     <p>
                         Keep all your assignments organized by course,
                         due date, priority, and status.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="col-md-4">
+
                 <div class="feature-card h-100">
+
                     <h3>Track</h3>
+
                     <p>
                         Easily see what assignments you have coming up
                         and what work still needs to be completed.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="col-md-4">
+
                 <div class="feature-card h-100">
+
                     <h3>Manage</h3>
+
                     <p>
                         Create, edit, and remove assignments as your
                         school workload changes.
                     </p>
+
                 </div>
+
             </div>
 
         </div>

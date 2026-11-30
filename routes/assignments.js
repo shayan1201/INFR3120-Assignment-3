@@ -1,9 +1,20 @@
 const express = require('express');
+
 const router = express.Router();
 
 const Assignment = require('../models/assignment');
 
+// Only authenticated users can perform Create, Update, and Delete operations
+function requireAuth(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+
+    res.status(403).send('You must be logged in to perform this action.');
+}
+
 // Display all assignments
+// This route stays public so anyone can view the assignments
 router.get('/', async (req, res) => {
     try {
         const assignments = await Assignment.find().sort({ dueDate: 1 });
@@ -18,15 +29,17 @@ router.get('/', async (req, res) => {
     }
 });
 
-// Displaying the add assignment form
-router.get('/add', (req, res) => {
+// Display the add assignment form
+// Authentication required
+router.get('/add', requireAuth, (req, res) => {
     res.render('add-assignment', {
         title: 'Add Assignment'
     });
 });
 
 // Create a new assignment
-router.post('/add', async (req, res) => {
+// Authentication required
+router.post('/add', requireAuth, async (req, res) => {
     try {
         const newAssignment = new Assignment({
             name: req.body.name,
@@ -47,7 +60,8 @@ router.post('/add', async (req, res) => {
 });
 
 // Display the edit assignment form
-router.get('/edit/:id', async (req, res) => {
+// Authentication required
+router.get('/edit/:id', requireAuth, async (req, res) => {
     try {
         const assignment = await Assignment.findById(req.params.id);
 
@@ -66,7 +80,8 @@ router.get('/edit/:id', async (req, res) => {
 });
 
 // Update an assignment
-router.post('/edit/:id', async (req, res) => {
+// Authentication required
+router.post('/edit/:id', requireAuth, async (req, res) => {
     try {
         await Assignment.findByIdAndUpdate(req.params.id, {
             name: req.body.name,
@@ -85,7 +100,8 @@ router.post('/edit/:id', async (req, res) => {
 });
 
 // Delete an assignment
-router.post('/delete/:id', async (req, res) => {
+// Authentication required
+router.post('/delete/:id', requireAuth, async (req, res) => {
     try {
         await Assignment.findByIdAndDelete(req.params.id);
 
